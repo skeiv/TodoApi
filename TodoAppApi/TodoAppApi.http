@@ -1,0 +1,159 @@
+### Примеры запросов для Postman
+
+## Настройка Postman
+
+1. Отключите проверку SSL-сертификата: File → Settings → General → SSL certificate verification (OFF)
+2. Установите базовый URL: `https://localhost:7xxx` (замените на ваш порт)
+
+## Тестирование API задач
+
+### 1. Получить все задачи
+```
+GET {{baseUrl}}/api/TodoItems
+```
+
+### 2. Создать новую задачу
+```
+POST {{baseUrl}}/api/TodoItems
+Content-Type: application/json
+
+{
+  "name": "walk dog",
+  "isComplete": false,
+  "categoryId": 1
+}
+```
+
+### 3. Получить задачу по ID
+```
+GET {{baseUrl}}/api/TodoItems/1
+```
+
+### 4. Обновить задачу
+```
+PUT {{baseUrl}}/api/TodoItems/1
+Content-Type: application/json
+
+{
+  "id": 1,
+  "name": "walk dog - completed",
+  "isComplete": true,
+  "categoryId": 1
+}
+```
+
+### 5. Удалить задачу
+```
+DELETE {{baseUrl}}/api/TodoItems/1
+```
+
+## Тестирование API категорий
+
+### 1. Получить все категории
+```
+GET {{baseUrl}}/api/ItemCategories
+```
+
+### 2. Создать новую категорию
+```
+POST {{baseUrl}}/api/ItemCategories
+Content-Type: application/json
+
+{
+  "name": "Personal",
+  "description": "Personal tasks and activities"
+}
+```
+
+### 3. Создать еще одну категорию
+```
+POST {{baseUrl}}/api/ItemCategories
+Content-Type: application/json
+
+{
+  "name": "Work",
+  "description": "Work-related tasks"
+}
+```
+
+### 4. Обновить категорию
+```
+PUT {{baseUrl}}/api/ItemCategories/1
+Content-Type: application/json
+
+{
+  "id": 1,
+  "name": "Personal Tasks",
+  "description": "All personal tasks and activities"
+}
+```
+
+### 5. Удалить категорию
+```
+DELETE {{baseUrl}}/api/ItemCategories/1
+```
+
+## Последовательность тестирования
+
+1. **Создайте категории**:
+   - Personal
+   - Work
+   - Shopping
+
+2. **Создайте задачи с категориями**:
+   - "Buy groceries" (Shopping)
+   - "Walk dog" (Personal)
+   - "Complete project" (Work)
+
+3. **Протестируйте операции**:
+   - Отметьте задачи как выполненные
+   - Измените категории задач
+   - Удалите несколько задач
+   - Проверьте счетчик задач
+
+4. **Проверьте веб-интерфейс**:
+   - Откройте `https://localhost:7xxx/todolist.html`
+   - Убедитесь, что все операции работают через интерфейс
+
+## Ожидаемые ответы
+
+### Успешное создание задачи:
+```json
+{
+  "id": 1,
+  "name": "walk dog",
+  "isComplete": false,
+  "categoryId": 1,
+  "category": {
+    "id": 1,
+    "name": "Personal",
+    "description": "Personal tasks"
+  }
+}
+```
+
+### Список задач:
+```json
+[
+  {
+    "id": 1,
+    "name": "walk dog",
+    "isComplete": false,
+    "categoryId": 1,
+    "category": {
+      "id": 1,
+      "name": "Personal",
+      "description": "Personal tasks"
+    }
+  }
+]
+```
+
+## Коды ответов
+
+- `200 OK` - Успешное получение данных
+- `201 Created` - Успешное создание ресурса
+- `204 No Content` - Успешное обновление/удаление
+- `400 Bad Request` - Некорректный запрос
+- `404 Not Found` - Ресурс не найден
+- `500 Internal Server Error` - Ошибка сервера
